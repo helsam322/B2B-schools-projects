@@ -1,0 +1,78 @@
+/* Design tokens the dashboard stylesheet (style.css) relies on, plus page-level and responsive rules
+   for the standalone site. Light theme only, in iSchool colours. */
+:root {
+  color-scheme: light;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-anthropic-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+
+  --color-bg: #F6F8FB;
+  --color-panel: #FFFFFF;
+  --color-fg: #1B2330;
+  --color-fg-muted: #5B6676;
+  --color-border-line: #E2E7EF;
+  --color-ok: #1E8E3E;
+  --color-bad: #C5221F;
+  --color-warn: #B26A00;
+
+  --cds-text-secondary: #5B6676;
+  --cds-chart-grid: #E6EAF0;
+  --cds-chart-axis: #C9D1DC;
+  --cds-chart-muted: #C9D3E0;
+  --cds-surface-popover: #FFFFFF;
+  --cds-border: #D9E0EA;
+  --cds-shadow-popover: 0 6px 24px rgba(16, 32, 64, .14);
+
+  --cds-radius: 10px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 12px;
+  --cds-gap-lg: 16px;
+  --cds-pad-sm: 8px;
+  --cds-pad-md: 12px;
+  --cds-pad-lg: 18px;
+  --cds-pad-xl: 28px;
+
+  --cds-font-size-caption: 12.5px;
+  --cds-font-size-body: 14px;
+  --cds-font-size-heading: 17px;
+  --cds-font-size-title: 22px;
+  --cds-font-weight-medium: 600;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); }
+.page { padding: 20px clamp(12px, 3vw, 32px) 40px; }
+
+/* Placeholder shimmer while data loads (class removed by the drawing once the value is known). */
+.dash-skeleton { color: transparent !important; background: linear-gradient(90deg, #EEF2F7 0%, #F7F9FC 50%, #EEF2F7 100%); background-size: 200% 100%; border-radius: 6px; animation: dash-shimmer 1.2s linear infinite; min-width: 2.5em; display: inline-block; }
+@keyframes dash-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .dash-skeleton { animation: none; } }
+
+/* Native selects styled to match the inputs. */
+.dash-select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background-color: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 30px 6px 10px; min-height: 34px; min-width: 150px; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #5B6676 50%), linear-gradient(135deg, #5B6676 50%, transparent 50%); background-position: calc(100% - 16px) 15px, calc(100% - 11px) 15px; background-size: 5px 5px; background-repeat: no-repeat; }
+.dash-select:focus { outline: 2px solid #0A6FEB; outline-offset: 1px; }
+
+.noscript { max-width: 640px; margin: 40px auto; padding: 16px; background: #fff; border: 1px solid var(--color-border-line); border-radius: 10px; }
+
+/* ---- tablet and phone ---- */
+@media (max-width: 900px) {
+  /* Nine tabs: one scrollable row instead of several wrapped rows. */
+  .isc-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .isc-tab { flex: none; padding: 8px 14px; }
+  .isc-schoolhead { align-items: stretch; }
+  .isc-range { width: 100%; }
+}
+@media (max-width: 560px) {
+  .page { padding-top: 14px; }
+  .isc-lede { font-size: 15px; }
+  .isc-kv { font-size: 28px; }
+  .isc-card { padding: 14px; }
+  .isc-insights li { padding: 14px; }
+  .isc-toolbar > .isc-btn { width: 100%; }
+  .dash-select { width: 100%; }
+  .isc-toolbar .isc-field { flex: 1 1 140px; }
+  .isc-chip, .isc-seg button { min-height: 38px; }
+  .isc-defs dl { gap: 4px; }
+  .isc-defs dd { margin-bottom: 8px; }
+}
