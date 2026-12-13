@@ -2269,7 +2269,6 @@ Grades with no submissions at all: <b data-draw="num" data-fmt="text" data-sourc
 <a href="#h-engagement" data-nav="h-engagement">Student engagement</a>
 <a href="#h-zero" data-nav="h-zero">Zero submissions</a>
 <a href="#h-details" data-nav="h-details">Student details</a>
-<a href="#h-validation" data-nav="h-validation">Data validation</a>
 <a href="#h-insights" data-nav="h-insights">Executive insights</a>
 </nav>
 <section class="isc-sec" id="h-overview">
@@ -2423,44 +2422,8 @@ Grades with no submissions at all: <b data-draw="num" data-fmt="text" data-sourc
 <p class="isc-note">Counts cover the selected dates. "No submission yet" in a date column means the student has no project in those dates, not missing data.</p>
 </div>
 </section>
-<section class="isc-sec" id="h-validation">
-<h3 class="isc-h2"><span class="isc-num">7</span>Data validation</h3>
-<p class="isc-note isc-note-top">All dates. Official roster = the ADH Schools platform student export (students_1797170629.csv, 95 students). Grades "Grade 5 Groups" normalised to "Grade 5"; "Offline group" is the student's offline group code. Emails, phone numbers and login links were not loaded. Submissions matched on Student ID, then names checked.</p>
-<div class="isc-facts">
-<div><p class="isc-kl">Registered students</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="registered" data-row="0">—</p></div>
-<div><p class="isc-kl">Matched students</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="matched_students" data-row="0">—</p></div>
-<div><p class="isc-kl">Students with ≥1 project</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="matched_students" data-row="0">—</p></div>
-<div><p class="isc-kl">Students with 0 projects</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="zero_all_time" data-row="0">—</p></div>
-<div><p class="isc-kl">Unmatched submission records</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="unmatched_records" data-row="0">—</p></div>
-<div><p class="isc-kl">Duplicate records removed</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="duplicate_records" data-row="0">—</p></div>
-<div><p class="isc-kl">Submission records in file</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="total_records" data-row="0">—</p></div>
-<div><p class="isc-kl">Valid project records</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="valid_records" data-row="0">—</p></div>
-<div><p class="isc-kl">Records matched by Student ID</p><p class="isc-fv dash-skeleton" data-draw="num" data-fmt="pct" data-source="h_validation_summary" data-field="id_match_rate" data-row="0">—</p></div>
-<div><p class="isc-kl">Inconsistencies to review</p><p class="isc-fv isc-warn dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="review_items" data-row="0">—</p></div>
-</div>
-<div class="isc-grid2 isc-grid2-wide">
-<div class="isc-card" id="h-validation-findings">
-<h4 class="isc-h3">Data quality findings</h4>
-<div class="isc-tablewrap">
-<table class="isc-table isc-table-wrap" data-source="adh_validation" data-row-key="check">
-<thead><tr><th data-field="severity">Status</th><th data-field="check">Check</th><th data-field="count" class="isc-r">Records</th><th data-field="detail">Detail</th><th data-field="treatment">How it was handled</th></tr></thead>
-<tbody data-draw="validationRows"></tbody>
-</table>
-</div>
-</div>
-<div class="isc-card" id="h-reconciliation">
-<h4 class="isc-h3">Reconciliation checks (selected dates)</h4>
-<div class="isc-tablewrap">
-<table class="isc-table isc-table-wrap" data-source="h_reconcile" data-row-key="check">
-<thead><tr><th data-field="check">Check</th><th data-field="expected" class="isc-r">Expected</th><th data-field="actual" class="isc-r">Actual</th><th data-field="result">Result</th></tr></thead>
-<tbody data-draw="reconcileRows"></tbody>
-</table>
-</div>
-</div>
-</div>
-</section>
 <section class="isc-sec" id="h-insights">
-<h3 class="isc-h2"><span class="isc-num">8</span>Executive insights &amp; recommendations</h3>
+<h3 class="isc-h2"><span class="isc-num">7</span>Executive insights &amp; recommendations</h3>
 <ol class="isc-insights">
 <li id="h-insight-engagement"><p class="isc-it">Engagement is <b data-draw="num" data-fmt="text" data-source="h_insights" data-field="engagement_level" data-row="0">—</b></p>
 <p><b data-draw="num" data-fmt="pct" data-source="h_kpis" data-field="rate" data-row="0">—</b> of registered students
@@ -2508,8 +2471,8 @@ Grades with no submissions at all: <b data-draw="num" data-fmt="text" data-sourc
 <p>1. Contact the <b data-draw="num" data-source="h_insights" data-field="low3_zero" data-row="0">—</b> zero-submission students in
 <b data-draw="num" data-fmt="text" data-source="h_insights" data-field="low3_list" data-row="0">—</b> first, using the export in section 5.
 <span data-if-nosub>2. Confirm with teachers whether projects are being assigned in <b data-draw="num" data-fmt="text" data-source="h_insights" data-field="no_sub_grades" data-row="0">—</b>, where no student has submitted.</span><span data-if-allsub hidden>2. Every grade has at least one student submitting, so focus on individual follow-up rather than grade-wide assignment checks.</span>
-3. Ask teachers to have the files re-attached for the <b data-draw="num" data-source="adh_validation" data-field="count" data-where="check=Submissions without a file attachment">—</b> projects uploaded without a file attachment (section 7); they are counted as submitted, so the gap is missing files, not missing submissions.
-4. Correct the <b data-draw="num" data-source="h_validation_summary" data-field="review_items" data-row="0">—</b> data inconsistencies listed in section 7 so future reports stay accurate.</p></li>
+3. Ask teachers to have the files re-attached for the <b data-draw="num" data-source="adh_validation" data-field="count" data-where="check=Submissions without a file attachment">—</b> projects uploaded without a file attachment; they are counted as submitted, so the gap is missing files, not missing submissions.
+4. Correct the <b data-draw="num" data-source="h_validation_summary" data-field="review_items" data-row="0">—</b> data inconsistencies found in the source files so future reports stay accurate.</p></li>
 </ol>
 </section>
 </section>
