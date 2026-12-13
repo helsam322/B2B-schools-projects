@@ -404,7 +404,7 @@ dash.draw('reconcileRows', (el) => {
 });
 
 // ---- comparison ------------------------------------------------------------
-ISC.cmpColors = { 'Royalty School': 'var(--isc-blue)', 'Alpha School': 'var(--isc-orange)', 'Cardiff School': 'var(--isc-gold)', 'EL Quds School': 'var(--isc-navy)', 'Mansoura College': 'var(--isc-teal)', 'Blue Sky School': 'var(--isc-violet)', 'Victoria School': 'var(--isc-rose)', 'The Globe School': 'var(--isc-green)' };
+ISC.cmpColors = { 'Royalty School': 'var(--isc-blue)', 'Alpha School': 'var(--isc-orange)', 'Cardiff School': 'var(--isc-gold)', 'EL Quds School': 'var(--isc-navy)', 'Mansoura College': 'var(--isc-teal)', 'Blue Sky School': 'var(--isc-violet)', 'Victoria School': 'var(--isc-rose)', 'The Globe School': 'var(--isc-green)', 'ADH Schools': 'var(--isc-brown)' };
 dash.draw('cmpVolume', (el) => {
   const d = dash.data('cmp_schools');
   if (d.status === 'loading') return;
@@ -416,7 +416,7 @@ dash.draw('cmpVolume', (el) => {
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.projects, r.registered)) || 1]).range([m.l, W - m.r]);
   const svg = ISC.svg(el, H, 'Registered students and submitted projects by school');
   const g = svg.selectAll('g.s').data(rows).join('g').attr('class', 's').attr('transform', (_, i) => `translate(0,${m.t + i * (bh * 2 + gap)})`);
-  g.append('text').attr('class', 'isc-lbl').attr('x', m.l - 10).attr('y', bh).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-weight', 600).text((r) => (narrow ? r.school.replace(' School', '') : r.school));
+  g.append('text').attr('class', 'isc-lbl').attr('x', m.l - 10).attr('y', bh).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-weight', 600).text((r) => (narrow ? r.school.replace(/ School$/, '') : r.school));
   g.append('rect').attr('x', m.l).attr('y', 0).attr('height', bh - 3).attr('rx', 3).attr('width', (r) => Math.max(1, x(r.projects) - m.l)).style('fill', (r) => ISC.cmpColors[r.school]);
   g.append('rect').attr('x', m.l).attr('y', bh).attr('height', bh - 3).attr('rx', 3).attr('width', (r) => Math.max(1, x(r.registered) - m.l)).style('fill', 'var(--cds-chart-muted)');
   g.append('text').attr('class', 'isc-lbl').attr('x', (r) => x(r.projects) + 6).attr('y', (bh - 3) / 2).attr('dy', '0.35em').text((r) => ISC.int(r.projects) + (narrow ? '' : ' projects'));
@@ -442,7 +442,7 @@ dash.draw('cmpRates', (el) => {
     const x = d3.scaleLinear().domain([0, 100]).range([m.l, W - m.r]);
     const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('role', 'img').attr('aria-label', label + ' by school');
     const g = svg.selectAll('g').data(rows).join('g').attr('transform', (_, i) => `translate(0,${i * (bh + gap)})`);
-    g.append('text').attr('class', 'isc-lbl').attr('x', m.l - 8).attr('y', bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.school.replace(' School', ''));
+    g.append('text').attr('class', 'isc-lbl').attr('x', m.l - 8).attr('y', bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.school.replace(/ School$/, ''));
     g.append('rect').attr('x', m.l).attr('y', 0).attr('height', bh).attr('width', W - m.l - m.r).attr('rx', 3).style('fill', 'var(--cds-chart-grid)').style('opacity', 0.35);
     g.append('rect').attr('x', m.l).attr('y', 0).attr('height', bh).attr('rx', 3).attr('width', (r) => Math.max(1, x(r[f]) - m.l)).style('fill', (r) => ISC.cmpColors[r.school]);
     g.append('text').attr('class', 'isc-lbl').attr('x', (r) => x(r[f]) + 5).attr('y', bh / 2).attr('dy', '0.35em').text((r) => d3.format('.1f')(r[f]) + '%');
@@ -465,7 +465,7 @@ dash.draw('cmpGrades', (el) => {
   const table = document.createElement('table'); table.className = 'isc-table isc-heat';
   const thead = table.createTHead().insertRow();
   const th0 = document.createElement('th'); th0.textContent = 'Grade'; thead.appendChild(th0);
-  for (const s of schools) { const th = document.createElement('th'); th.className = 'isc-r'; th.textContent = s.replace(' School', ''); thead.appendChild(th); }
+  for (const s of schools) { const th = document.createElement('th'); th.className = 'isc-r'; th.textContent = s.replace(/ School$/, ''); thead.appendChild(th); }
   const tb = table.createTBody();
   for (const g of grades) {
     const tr = tb.insertRow();

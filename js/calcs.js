@@ -11,6 +11,7 @@ window.ISC_SCHOOLS = {
   b: { key: 'b', name: 'Blue Sky School', p: 'b_', start: 'b_start', end: 'b_end', gran: 'b_gran', students: 'bluesky_students', submissions: 'bluesky_submissions', validation: 'bluesky_validation', file: 'Blue_Sky' },
   v: { key: 'v', name: 'Victoria School', p: 'v_', start: 'v_start', end: 'v_end', gran: 'v_gran', students: 'victoria_students', submissions: 'victoria_submissions', validation: 'victoria_validation', file: 'Victoria' },
   g: { key: 'g', name: 'The Globe School', p: 'g_', start: 'g_start', end: 'g_end', gran: 'g_gran', students: 'globe_students', submissions: 'globe_submissions', validation: 'globe_validation', file: 'The_Globe' },
+  h: { key: 'h', name: 'ADH Schools', p: 'h_', start: 'h_start', end: 'h_end', gran: 'h_gran', students: 'adh_students', submissions: 'adh_submissions', validation: 'adh_validation', file: 'ADH_Schools' },
 };
 
 function iscSchoolCalcs(S) {
@@ -269,10 +270,11 @@ iscSchoolCalcs(window.ISC_SCHOOLS.m);
 iscSchoolCalcs(window.ISC_SCHOOLS.b);
 iscSchoolCalcs(window.ISC_SCHOOLS.v);
 iscSchoolCalcs(window.ISC_SCHOOLS.g);
+iscSchoolCalcs(window.ISC_SCHOOLS.h);
 
 // ---- School comparison: same definitions, aggregates only, one shared date filter ----------------
 // cmp_start / cmp_end ('' = open) apply to every school at once, so the period compared is the same.
-// Inputs are each school's roster then submissions, in ISC_SCHOOLS order (Royalty, Alpha, Cardiff, EL Quds, Mansoura College, Blue Sky, Victoria, The Globe).
+// Inputs are each school's roster then submissions, in ISC_SCHOOLS order (Royalty, Alpha, Cardiff, EL Quds, Mansoura College, Blue Sky, Victoria, The Globe, ADH Schools).
 const ISC_CMP_INPUTS = Object.values(window.ISC_SCHOOLS).flatMap((S) => [S.students, S.submissions]);
 const ISC_CMP_NAMES = Object.values(window.ISC_SCHOOLS).map((S) => S.name);
 dash.calc('cmp_schools', {
@@ -357,7 +359,7 @@ dash.calc('cmp_insights', {
       avg_leader: avg.school, avg_leader_val: avg.avg, multi_leader: multi.school, multi_leader_val: multi.multi_rate,
       largest_school: top('registered').school, largest_val: top('registered').registered, smallest_school: top('registered', -1).school, smallest_val: top('registered', -1).registered,
       widest_grade: gap.grade, widest_gap: gap.diff, widest_hi: gap.hi, widest_lo: gap.lo, shared_grades: shared.length,
-      zero_total_r: schools[0].zero, zero_total_a: schools[1].zero, zero_total_c: schools[2].zero, zero_total_q: schools[3] ? schools[3].zero : 0, zero_total_m: schools[4] ? schools[4].zero : 0, zero_total_b: schools[5] ? schools[5].zero : 0, zero_total_v: schools[6] ? schools[6].zero : 0, zero_total_g: schools[7] ? schools[7].zero : 0,
+      zero_total_r: schools[0].zero, zero_total_a: schools[1].zero, zero_total_c: schools[2].zero, zero_total_q: schools[3] ? schools[3].zero : 0, zero_total_m: schools[4] ? schools[4].zero : 0, zero_total_b: schools[5] ? schools[5].zero : 0, zero_total_v: schools[6] ? schools[6].zero : 0, zero_total_g: schools[7] ? schools[7].zero : 0, zero_total_h: schools[8] ? schools[8].zero : 0,
       zero_total_all: schools.reduce((t, x) => t + x.zero, 0),
       intervene_1: byZero[0].school, intervene_1_n: byZero[0].zero, intervene_1_rate: byZero[0].zero_rate,
       intervene_2: byZero[1].school, intervene_2_n: byZero[1].zero, intervene_2_rate: byZero[1].zero_rate,

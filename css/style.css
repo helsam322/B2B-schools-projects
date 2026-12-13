@@ -211,6 +211,11 @@
 .isc-cmp-g { border-top-color: var(--isc-green); }
 .isc-cmp-g .isc-cmpv { color: var(--isc-green); }
 .isc-sw-green { background: var(--isc-green); }
+.isc { --isc-brown: #9A5B2E; }
+@media (prefers-color-scheme: dark) { .isc { --isc-brown: #D9A27A; } }
+.isc-cmp-h { border-top-color: var(--isc-brown); }
+.isc-cmp-h .isc-cmpv { color: var(--isc-brown); }
+.isc-sw-brown { background: var(--isc-brown); }
 
 /* eight-school comparison: horizontal panels, compact tables */
 .isc-hpanels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--cds-gap-lg); }

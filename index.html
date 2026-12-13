@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="iSchool Executive Projects Dashboard: project submissions for eight schools.">
+<meta name="description" content="iSchool Executive Projects Dashboard: project submissions for nine schools.">
 <meta name="theme-color" content="#0A6FEB">
 <title>iSchool Executive Projects Dashboard</title>
 <link rel="icon" type="image/png" href="assets/ischool-logo.png">
@@ -34,6 +34,7 @@
 <button type="button" role="tab" class="isc-tab" data-tab="bluesky" aria-selected="false">Blue Sky School</button>
 <button type="button" role="tab" class="isc-tab" data-tab="victoria" aria-selected="false">Victoria School</button>
 <button type="button" role="tab" class="isc-tab" data-tab="globe" aria-selected="false">The Globe School</button>
+<button type="button" role="tab" class="isc-tab" data-tab="adh" aria-selected="false">ADH Schools</button>
 <button type="button" role="tab" class="isc-tab" data-tab="comparison" aria-selected="false">School Comparison</button>
 </div>
 <section class="isc-school" id="royalty" data-tabpanel="royalty" data-school="r" aria-label="Royalty School">
@@ -2236,15 +2237,291 @@ Grades with no submissions at all: <b data-draw="num" data-fmt="text" data-sourc
 </ol>
 </section>
 </section>
+<section class="isc-school" id="adh" data-tabpanel="adh" data-school="h" hidden aria-label="ADH Schools">
+<div class="isc-schoolhead">
+<div>
+<p class="isc-eyebrow">ADH Schools</p>
+<h2 class="isc-schooltitle">ADH Schools · Student Projects</h2>
+</div>
+<div class="isc-range" id="h-date-filter" role="group" aria-label="ADH Schools date range filter">
+<label class="isc-field"><span>Start date</span><input type="date" class="isc-date" data-draw="startDate" data-source="adh_submissions" aria-label="ADH Schools start date"></label>
+<label class="isc-field"><span>End date</span><input type="date" class="isc-date" data-draw="endDate" data-source="adh_submissions" aria-label="ADH Schools end date"></label>
+<div class="isc-presets">
+<button type="button" class="isc-chip" data-preset="all">All dates</button>
+<button type="button" class="isc-chip" data-preset="2026-11">Nov 2026</button>
+<button type="button" class="isc-chip" data-preset="2026-12">Dec 2026</button>
+<button type="button" class="isc-chip" data-preset="last14">Last 14 days</button>
+</div>
+</div>
+</div>
+<p class="isc-lede" id="h-headline">
+<b class="dash-skeleton" data-draw="num" data-source="h_kpis" data-field="submitters" data-row="0">—</b> of
+<b class="dash-skeleton" data-draw="num" data-source="h_kpis" data-field="registered" data-row="0">—</b> registered students
+(<b class="dash-skeleton" data-draw="num" data-fmt="pct" data-source="h_kpis" data-field="rate" data-row="0">—</b>) submitted at least one project between
+<b class="dash-skeleton" data-draw="num" data-fmt="date" data-source="h_kpis" data-field="range_start" data-row="0">—</b> and
+<b class="dash-skeleton" data-draw="num" data-fmt="date" data-source="h_kpis" data-field="range_end" data-row="0">—</b>;
+<b class="isc-bad dash-skeleton" data-draw="num" data-source="h_kpis" data-field="zero" data-row="0">—</b> students have no submission in that period.
+</p>
+<nav class="isc-nav" aria-label="ADH Schools sections">
+<a href="#h-overview" data-nav="h-overview">Overview</a>
+<a href="#h-trends" data-nav="h-trends">Submission trends</a>
+<a href="#h-grades" data-nav="h-grades">Grade analysis</a>
+<a href="#h-engagement" data-nav="h-engagement">Student engagement</a>
+<a href="#h-zero" data-nav="h-zero">Zero submissions</a>
+<a href="#h-details" data-nav="h-details">Student details</a>
+<a href="#h-validation" data-nav="h-validation">Data validation</a>
+<a href="#h-insights" data-nav="h-insights">Executive insights</a>
+</nav>
+<section class="isc-sec" id="h-overview">
+<h3 class="isc-h2"><span class="isc-num">1</span>Executive overview</h3>
+<div class="isc-kpis">
+<div class="isc-kpi" id="h-kpi-registered"><p class="isc-kl">Total registered students</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="registered" data-row="0">—</p>
+<p class="isc-ks">Unique Student IDs on the official roster</p></div>
+<div class="isc-kpi" id="h-kpi-projects"><p class="isc-kl">Total submitted projects</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="projects" data-row="0">—</p>
+<p class="isc-ks">Valid records in the selected dates (duplicates removed)</p></div>
+<div class="isc-kpi" id="h-kpi-submitters"><p class="isc-kl">Students who submitted</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="submitters" data-row="0">—</p>
+<p class="isc-ks">Unique students with at least one project</p></div>
+<div class="isc-kpi isc-kpi-alert" id="h-kpi-zero"><p class="isc-kl">Students with 0 submitted projects</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="zero" data-row="0">—</p>
+<p class="isc-ks"><span data-draw="num" data-source="h_kpis" data-field="never" data-row="0">—</span> never submitted · <span data-draw="num" data-source="h_kpis" data-field="outside_only" data-row="0">—</span> only outside these dates</p></div>
+<div class="isc-kpi isc-kpi-hero" id="h-kpi-rate"><p class="isc-kl">Student submission rate</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-fmt="pct" data-source="h_kpis" data-field="rate" data-row="0">—</p>
+<div class="isc-meter" data-draw="rateMeter" data-source="h_kpis" aria-hidden="true"></div><p class="isc-ks">Students who submitted ÷ registered students</p></div>
+<div class="isc-kpi" id="h-kpi-avg"><p class="isc-kl">Average projects per student</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-fmt="dec2" data-source="h_kpis" data-field="avg" data-row="0">—</p>
+<p class="isc-ks"><span data-draw="num" data-fmt="dec2" data-source="h_kpis" data-field="avg_submitter" data-row="0">—</span> per student who submitted</p></div>
+<div class="isc-kpi" id="h-kpi-max"><p class="isc-kl">Highest projects by one student</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="max_projects" data-row="0">—</p>
+<p class="isc-ks">Reached by <span data-draw="num" data-source="h_kpis" data-field="max_students" data-row="0">—</span> students</p></div>
+<div class="isc-kpi" id="h-kpi-multi"><p class="isc-kl">Students with multiple submissions</p>
+<p class="isc-kv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="multi" data-row="0">—</p>
+<p class="isc-ks">Two or more projects in the selected dates</p></div>
+</div>
+</section>
+<section class="isc-sec" id="h-trends">
+<h3 class="isc-h2"><span class="isc-num">2</span>Submission trends</h3>
+<div class="isc-facts">
+<div><p class="isc-kl">Earliest submission</p><p class="isc-fv dash-skeleton" data-draw="num" data-fmt="date" data-source="h_kpis" data-field="earliest" data-row="0">—</p></div>
+<div><p class="isc-kl">Latest submission</p><p class="isc-fv dash-skeleton" data-draw="num" data-fmt="date" data-source="h_kpis" data-field="latest" data-row="0">—</p></div>
+<div><p class="isc-kl">Submission period</p><p class="isc-fv"><span class="dash-skeleton" data-draw="num" data-source="h_kpis" data-field="period_days" data-row="0">—</span> days</p></div>
+<div><p class="isc-kl">Days with submissions</p><p class="isc-fv"><span class="dash-skeleton" data-draw="num" data-source="h_kpis" data-field="active_days" data-row="0">—</span> days</p></div>
+</div>
+<div class="isc-card" id="h-timeline-card">
+<div class="isc-card-head">
+<h4 class="isc-h3">Projects and unique students per period</h4>
+<div class="isc-seg" role="group" aria-label="Period">
+<button type="button" data-gran="day">Daily</button>
+<button type="button" data-gran="week">Weekly</button>
+<button type="button" data-gran="month">Monthly</button>
+</div>
+</div>
+<div class="isc-legend"><span><i class="isc-sw isc-sw-blue"></i>Projects submitted</span><span><i class="isc-sw isc-sw-line"></i>Unique students submitting</span><span><i class="isc-sw isc-sw-peak"></i>Peak period</span></div>
+<div class="isc-chart isc-chart-tall" id="h-timeline-chart" data-draw="timeline" data-source="h_timeline"></div>
+<p class="isc-note">Weeks start on Sunday. Periods with no bars had no submissions. Dates are the upload date in Cairo time.</p>
+<details class="isc-details" id="h-timeline-table">
+<summary>Period table</summary>
+<div class="isc-tablewrap isc-tablewrap-short">
+<table class="isc-table" data-source="h_timeline" data-row-key="period">
+<thead><tr><th data-field="period">Period starting</th><th data-field="projects" class="isc-r">Projects</th><th data-field="students" class="isc-r">Unique students</th></tr></thead>
+<tbody data-draw="timelineRows"></tbody>
+</table>
+</div>
+</details>
+</div>
+</section>
+<section class="isc-sec" id="h-grades">
+<h3 class="isc-h2"><span class="isc-num">3</span>Grade analysis</h3>
+<div class="isc-grid2">
+<div class="isc-card" id="h-grade-chart-card">
+<h4 class="isc-h3">Submitted vs. zero-submission students by grade</h4>
+<div class="isc-legend"><span><i class="isc-sw isc-sw-blue"></i>Submitted</span><span><i class="isc-sw isc-sw-orange"></i>0 submitted projects</span><span>Label: submission rate</span></div>
+<div class="isc-chart" id="h-grade-chart" data-draw="gradeChart" data-source="h_grade_stats"></div>
+</div>
+<div class="isc-card" id="h-grade-table-card">
+<h4 class="isc-h3">Grade scorecard</h4>
+<div class="isc-tablewrap">
+<table class="isc-table" data-source="h_grade_stats" data-row-key="grade">
+<thead><tr><th data-field="grade">Grade</th><th data-field="registered" class="isc-r">Registered</th><th data-field="submitted" class="isc-r">Submitted</th><th data-field="zero" class="isc-r">0 projects</th><th data-field="rate" class="isc-r">Rate</th><th data-field="projects" class="isc-r">Projects</th></tr></thead>
+<tbody data-draw="gradeRows"></tbody>
+<tfoot><tr class="isc-total"><td>All grades</td>
+<td class="isc-r" data-draw="num" data-source="h_kpis" data-field="registered" data-row="0">—</td>
+<td class="isc-r" data-draw="num" data-source="h_kpis" data-field="submitters" data-row="0">—</td>
+<td class="isc-r" data-draw="num" data-source="h_kpis" data-field="zero" data-row="0">—</td>
+<td class="isc-r" data-draw="num" data-fmt="pct" data-source="h_kpis" data-field="rate" data-row="0">—</td>
+<td class="isc-r" data-draw="num" data-source="h_kpis" data-field="projects" data-row="0">—</td></tr></tfoot>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="isc-sec" id="h-engagement">
+<h3 class="isc-h2"><span class="isc-num">4</span>Student engagement</h3>
+<div class="isc-grid2">
+<div class="isc-card" id="h-distribution-card">
+<h4 class="isc-h3">Submission distribution</h4>
+<div class="isc-chart isc-chart-short" id="h-distribution-chart" data-draw="statusChart" data-source="h_status_dist"></div>
+<h4 class="isc-h3 isc-mt">Submission frequency</h4>
+<div class="isc-chart" id="h-frequency-chart" data-draw="freqChart" data-source="h_frequency"></div>
+</div>
+<div class="isc-card" id="h-top10-card">
+<h4 class="isc-h3">Top 10 students by submitted projects</h4>
+<div class="isc-chart isc-chart-tall" id="h-top10-chart" data-draw="topChart" data-source="h_student_stats"></div>
+<p class="isc-note">Ties are ordered by grade, then name. <span data-draw="num" data-source="h_insights" data-field="high_activity" data-row="0">—</span> students submitted 5 or more projects in the selected dates.</p>
+</div>
+</div>
+</section>
+<section class="isc-sec isc-sec-alert" id="h-zero">
+<h3 class="isc-h2"><span class="isc-num isc-num-alert">5</span>ADH Schools – Students with 0 Submitted Projects</h3>
+<div class="isc-facts">
+<div><p class="isc-kl">Students with 0 projects</p><p class="isc-fv isc-bad dash-skeleton" data-draw="num" data-source="h_kpis" data-field="zero" data-row="0">—</p></div>
+<div><p class="isc-kl">Share of registered students</p><p class="isc-fv isc-bad dash-skeleton" data-draw="num" data-fmt="pct" data-source="h_kpis" data-field="zero_pct" data-row="0">—</p></div>
+<div><p class="isc-kl">Never submitted any project</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="never" data-row="0">—</p></div>
+<div><p class="isc-kl">Submitted only outside selected dates</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_kpis" data-field="outside_only" data-row="0">—</p></div>
+</div>
+<p class="isc-note isc-note-top"><b>Missing data vs. actual zero:</b> every ADH student comes from the platform export, and <b data-draw="num" data-source="h_insights" data-field="zero_no_platform" data-row="0">—</b> of the students listed here lack an active account. A student on this list therefore has a confirmed 0 projects in the selected dates, not missing data. Projects with a missing file attachment are counted as submitted.</p>
+<div class="isc-card" id="h-zero-list">
+<div class="isc-toolbar">
+<label class="isc-field"><span>Grade</span><select class="dash-select" data-draw="zeroGrade" aria-label="Filter ADH Schools zero-submission list by grade"></select></label>
+<p class="isc-count"><b data-draw="zeroCount">—</b> students listed</p>
+<button type="button" class="isc-btn" data-export="zero">Export to Excel (CSV)</button>
+</div>
+<p class="isc-msg" data-export-msg="zero" hidden>The file wasn't saved here. Open Sources beside the page to download the data as CSV instead.</p>
+<div class="isc-tablewrap">
+<table class="isc-table" data-source="h_student_stats" data-row-key="student_id">
+<thead><tr><th data-field="student_id">Student ID</th><th data-field="student_name">Student name</th><th data-field="grade">Grade</th><th data-field="class">Offline group</th><th data-field="status">Submission status</th><th data-field="activity">Reason</th></tr></thead>
+<tbody data-draw="zeroRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="isc-sec" id="h-details">
+<h3 class="isc-h2"><span class="isc-num">6</span>Student details</h3>
+<div class="isc-card" id="h-student-table">
+<div class="isc-toolbar">
+<label class="isc-field isc-grow"><span>Search</span><input type="search" class="isc-input" id="h-student-search" data-search placeholder="Student name or ID" aria-label="Search ADH Schools students by name or ID"></label>
+<label class="isc-field"><span>Grade</span><select class="dash-select" data-draw="detailGrade" aria-label="Filter by grade"></select></label>
+<label class="isc-field"><span>Status</span>
+<select class="dash-select" id="h-detail-status" data-status-filter aria-label="Filter by submission status">
+<option value="">All statuses</option>
+<option value="No Submission">No Submission</option>
+<option value="One Submission">One Submission</option>
+<option value="Multiple Submissions">Multiple Submissions</option>
+</select></label>
+<p class="isc-count"><b data-draw="detailCount">—</b> students</p>
+<button type="button" class="isc-btn" data-export="details">Export to Excel (CSV)</button>
+</div>
+<p class="isc-msg" data-export-msg="details" hidden>The file wasn't saved here. Open Sources beside the page to download the data as CSV instead.</p>
+<div class="isc-tablewrap isc-tablewrap-tall">
+<table class="isc-table" data-source="h_student_stats" data-row-key="student_id">
+<thead><tr><th data-field="student_id">Student ID</th><th data-field="student_name">Student name</th><th data-field="grade">Grade</th><th data-field="projects" class="isc-r">Total projects submitted</th><th data-field="first_submission">First submission</th><th data-field="latest_submission">Latest submission</th><th data-field="status">Submission status</th></tr></thead>
+<tbody data-draw="detailRows"></tbody>
+</table>
+</div>
+<p class="isc-note">Counts cover the selected dates. "No submission yet" in a date column means the student has no project in those dates, not missing data.</p>
+</div>
+</section>
+<section class="isc-sec" id="h-validation">
+<h3 class="isc-h2"><span class="isc-num">7</span>Data validation</h3>
+<p class="isc-note isc-note-top">All dates. Official roster = the ADH Schools platform student export (students_1797170629.csv, 95 students). Grades "Grade 5 Groups" normalised to "Grade 5"; "Offline group" is the student's offline group code. Emails, phone numbers and login links were not loaded. Submissions matched on Student ID, then names checked.</p>
+<div class="isc-facts">
+<div><p class="isc-kl">Registered students</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="registered" data-row="0">—</p></div>
+<div><p class="isc-kl">Matched students</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="matched_students" data-row="0">—</p></div>
+<div><p class="isc-kl">Students with ≥1 project</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="matched_students" data-row="0">—</p></div>
+<div><p class="isc-kl">Students with 0 projects</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="zero_all_time" data-row="0">—</p></div>
+<div><p class="isc-kl">Unmatched submission records</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="unmatched_records" data-row="0">—</p></div>
+<div><p class="isc-kl">Duplicate records removed</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="duplicate_records" data-row="0">—</p></div>
+<div><p class="isc-kl">Submission records in file</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="total_records" data-row="0">—</p></div>
+<div><p class="isc-kl">Valid project records</p><p class="isc-fv dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="valid_records" data-row="0">—</p></div>
+<div><p class="isc-kl">Records matched by Student ID</p><p class="isc-fv dash-skeleton" data-draw="num" data-fmt="pct" data-source="h_validation_summary" data-field="id_match_rate" data-row="0">—</p></div>
+<div><p class="isc-kl">Inconsistencies to review</p><p class="isc-fv isc-warn dash-skeleton" data-draw="num" data-source="h_validation_summary" data-field="review_items" data-row="0">—</p></div>
+</div>
+<div class="isc-grid2 isc-grid2-wide">
+<div class="isc-card" id="h-validation-findings">
+<h4 class="isc-h3">Data quality findings</h4>
+<div class="isc-tablewrap">
+<table class="isc-table isc-table-wrap" data-source="adh_validation" data-row-key="check">
+<thead><tr><th data-field="severity">Status</th><th data-field="check">Check</th><th data-field="count" class="isc-r">Records</th><th data-field="detail">Detail</th><th data-field="treatment">How it was handled</th></tr></thead>
+<tbody data-draw="validationRows"></tbody>
+</table>
+</div>
+</div>
+<div class="isc-card" id="h-reconciliation">
+<h4 class="isc-h3">Reconciliation checks (selected dates)</h4>
+<div class="isc-tablewrap">
+<table class="isc-table isc-table-wrap" data-source="h_reconcile" data-row-key="check">
+<thead><tr><th data-field="check">Check</th><th data-field="expected" class="isc-r">Expected</th><th data-field="actual" class="isc-r">Actual</th><th data-field="result">Result</th></tr></thead>
+<tbody data-draw="reconcileRows"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="isc-sec" id="h-insights">
+<h3 class="isc-h2"><span class="isc-num">8</span>Executive insights &amp; recommendations</h3>
+<ol class="isc-insights">
+<li id="h-insight-engagement"><p class="isc-it">Engagement is <b data-draw="num" data-fmt="text" data-source="h_insights" data-field="engagement_level" data-row="0">—</b></p>
+<p><b data-draw="num" data-fmt="pct" data-source="h_kpis" data-field="rate" data-row="0">—</b> of registered students
+(<b data-draw="num" data-source="h_kpis" data-field="submitters" data-row="0">—</b> of <b data-draw="num" data-source="h_kpis" data-field="registered" data-row="0">—</b>) submitted at least one project, averaging
+<b data-draw="num" data-fmt="dec2" data-source="h_kpis" data-field="avg_submitter" data-row="0">—</b> projects each. Across all registered students the average is
+<b data-draw="num" data-fmt="dec2" data-source="h_kpis" data-field="avg" data-row="0">—</b>.</p></li>
+<li id="h-insight-top-grades"><p class="isc-it">Strongest grades</p>
+<p><b data-draw="num" data-fmt="text" data-source="h_insights" data-field="top_grade" data-row="0">—</b> leads at
+<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="top_rate" data-row="0">—</b>, followed by
+<b data-draw="num" data-fmt="text" data-source="h_insights" data-field="top2_grade" data-row="0">—</b> at
+<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="top2_rate" data-row="0">—</b>. These two grades alone account for
+<b data-draw="num" data-source="h_insights" data-field="top2_projects" data-row="0">—</b> projects
+(<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="top2_project_share" data-row="0">—</b> of all projects).</p></li>
+<li id="h-insight-low-grades" class="isc-li-alert"><p class="isc-it">Weakest grades</p>
+<p><b data-draw="num" data-fmt="text" data-source="h_insights" data-field="low_grade" data-row="0">—</b>
+(<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="low_rate" data-row="0">—</b>),
+<b data-draw="num" data-fmt="text" data-source="h_insights" data-field="low2_grade" data-row="0">—</b>
+(<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="low2_rate" data-row="0">—</b>) and
+<b data-draw="num" data-fmt="text" data-source="h_insights" data-field="low3_grade" data-row="0">—</b>
+(<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="low3_rate" data-row="0">—</b>) have the lowest submission rates. Together they hold
+<b data-draw="num" data-source="h_insights" data-field="low3_zero" data-row="0">—</b> of the
+<b data-draw="num" data-source="h_kpis" data-field="zero" data-row="0">—</b> zero-submission students
+(<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="low3_zero_share" data-row="0">—</b>).</p></li>
+<li id="h-insight-zero" class="isc-li-alert"><p class="isc-it">Students without a project</p>
+<p><b data-draw="num" data-source="h_kpis" data-field="zero" data-row="0">—</b> students
+(<b data-draw="num" data-fmt="pct" data-source="h_kpis" data-field="zero_pct" data-row="0">—</b> of the roster) have 0 submitted projects in the selected dates.
+Grades with no submissions at all: <b data-draw="num" data-fmt="text" data-source="h_insights" data-field="no_sub_grades" data-row="0">—</b>. <b data-draw="num" data-source="h_insights" data-field="zero_no_platform" data-row="0">—</b> of these students lack an active platform account: every other zero is an actual zero submission, not missing data.</p></li>
+<li id="h-insight-high"><p class="isc-it">Multiple-submission activity</p>
+<p><b data-draw="num" data-source="h_kpis" data-field="multi" data-row="0">—</b> students submitted more than one project, and
+<b data-draw="num" data-source="h_insights" data-field="high_activity" data-row="0">—</b> submitted 5 or more
+(<b data-draw="num" data-source="h_insights" data-field="high_activity_top_n" data-row="0">—</b> of them in
+<b data-draw="num" data-fmt="text" data-source="h_insights" data-field="high_activity_grade" data-row="0">—</b>). The maximum is
+<b data-draw="num" data-source="h_kpis" data-field="max_projects" data-row="0">—</b> projects, reached by
+<b data-draw="num" data-source="h_kpis" data-field="max_students" data-row="0">—</b> students.</p></li>
+<li id="h-insight-trend"><p class="isc-it">Submissions are spread across the term</p>
+<p>Projects arrived on
+<b data-draw="num" data-source="h_kpis" data-field="active_days" data-row="0">—</b> of the
+<b data-draw="num" data-source="h_kpis" data-field="period_days" data-row="0">—</b> days in the period. The busiest day,
+<b data-draw="num" data-fmt="date" data-source="h_insights" data-field="peak_day" data-row="0">—</b>, carried
+<b data-draw="num" data-source="h_insights" data-field="peak_day_projects" data-row="0">—</b> projects
+(<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="peak_day_share" data-row="0">—</b>), and
+<b data-draw="num" data-fmt="text" data-source="h_insights" data-field="busiest_month" data-row="0">—</b> was the busiest month with
+<b data-draw="num" data-fmt="pct" data-source="h_insights" data-field="busiest_month_share" data-row="0">—</b> of all projects.</p></li>
+<li id="h-insight-actions" class="isc-li-action"><p class="isc-it">Recommended follow-up priorities</p>
+<p>1. Contact the <b data-draw="num" data-source="h_insights" data-field="low3_zero" data-row="0">—</b> zero-submission students in
+<b data-draw="num" data-fmt="text" data-source="h_insights" data-field="low3_list" data-row="0">—</b> first, using the export in section 5.
+<span data-if-nosub>2. Confirm with teachers whether projects are being assigned in <b data-draw="num" data-fmt="text" data-source="h_insights" data-field="no_sub_grades" data-row="0">—</b>, where no student has submitted.</span><span data-if-allsub hidden>2. Every grade has at least one student submitting, so focus on individual follow-up rather than grade-wide assignment checks.</span>
+3. Ask teachers to have the files re-attached for the <b data-draw="num" data-source="adh_validation" data-field="count" data-where="check=Submissions without a file attachment">—</b> projects uploaded without a file attachment (section 7); they are counted as submitted, so the gap is missing files, not missing submissions.
+4. Correct the <b data-draw="num" data-source="h_validation_summary" data-field="review_items" data-row="0">—</b> data inconsistencies listed in section 7 so future reports stay accurate.</p></li>
+</ol>
+</section>
+</section>
 <section class="isc-school" id="comparison" data-tabpanel="comparison" data-school="cmp" hidden aria-label="School comparison">
 <div class="isc-schoolhead">
 <div>
-<p class="isc-eyebrow">Management view · eight schools: Royalty, Alpha, Cardiff, EL Quds, Mansoura College, Blue Sky, Victoria and The Globe</p>
+<p class="isc-eyebrow">Management view · nine schools: Royalty, Alpha, Cardiff, EL Quds, Mansoura College, Blue Sky, Victoria, The Globe and ADH Schools</p>
 <h2 class="isc-schooltitle">School Comparison</h2>
 </div>
 <div class="isc-range" id="cmp-date-filter" role="group" aria-label="Comparison date range filter">
-<label class="isc-field"><span>Start date</span><input type="date" class="isc-date" data-draw="startDate" data-source="submissions alpha_submissions cardiff_submissions quds_submissions mansoura_submissions bluesky_submissions victoria_submissions globe_submissions" aria-label="Comparison start date"></label>
-<label class="isc-field"><span>End date</span><input type="date" class="isc-date" data-draw="endDate" data-source="submissions alpha_submissions cardiff_submissions quds_submissions mansoura_submissions bluesky_submissions victoria_submissions globe_submissions" aria-label="Comparison end date"></label>
+<label class="isc-field"><span>Start date</span><input type="date" class="isc-date" data-draw="startDate" data-source="submissions alpha_submissions cardiff_submissions quds_submissions mansoura_submissions bluesky_submissions victoria_submissions globe_submissions adh_submissions" aria-label="Comparison start date"></label>
+<label class="isc-field"><span>End date</span><input type="date" class="isc-date" data-draw="endDate" data-source="submissions alpha_submissions cardiff_submissions quds_submissions mansoura_submissions bluesky_submissions victoria_submissions globe_submissions adh_submissions" aria-label="Comparison end date"></label>
 <div class="isc-presets">
 <button type="button" class="isc-chip" data-preset="all">All dates</button>
 <button type="button" class="isc-chip" data-preset="overlap">Common period</button>
@@ -2259,7 +2536,7 @@ Between <b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field
 <b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="rate_leader" data-row="0">—</b> has the highest submission rate (<b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="rate_leader_val" data-row="0">—</b>) and the lowest zero-submission rate is at
 <b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="zero_best" data-row="0">—</b> (<b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="zero_best_val" data-row="0">—</b>); <b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="volume_leader" data-row="0">—</b> submitted the most projects (<b data-draw="num" data-source="cmp_insights" data-field="volume_val" data-row="0">—</b>).
 </p>
-<p class="isc-note isc-note-top">Each school is measured on its own roster and submissions only, with the same definitions as its tab, over the comparison dates above. These dates apply to every school at once, so the period compared is the same; the school tabs' own filters do not apply here. "Common period" (<b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field="overlap_start" data-row="0">—</b> – <b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field="overlap_end" data-row="0">—</b>) is when all eight schools were collecting submissions. No student records are combined.</p>
+<p class="isc-note isc-note-top">Each school is measured on its own roster and submissions only, with the same definitions as its tab, over the comparison dates above. These dates apply to every school at once, so the period compared is the same; the school tabs' own filters do not apply here. "Common period" (<b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field="overlap_start" data-row="0">—</b> – <b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field="overlap_end" data-row="0">—</b>) is when all nine schools were collecting submissions. No student records are combined.</p>
 <div class="isc-cmpcards">
 <div class="isc-card isc-cmpcard isc-cmp-r" id="cmp-royalty">
 <p class="isc-kl">Royalty School</p>
@@ -2333,12 +2610,21 @@ Between <b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field
 <div><p class="isc-cmpv" data-fmt="pct" data-draw="num" data-source="cmp_schools" data-field="zero_rate" data-where="school=The Globe School">—</p><p class="isc-ks">Zero-submission rate</p></div>
 </div>
 </div>
+<div class="isc-card isc-cmpcard isc-cmp-h" id="cmp-adh">
+<p class="isc-kl">ADH Schools</p>
+<div class="isc-cmpgrid">
+<div><p class="isc-cmpv" data-draw="num" data-source="cmp_schools" data-field="registered" data-where="school=ADH Schools">—</p><p class="isc-ks">Registered students</p></div>
+<div><p class="isc-cmpv" data-draw="num" data-source="cmp_schools" data-field="projects" data-where="school=ADH Schools">—</p><p class="isc-ks">Submitted projects</p></div>
+<div><p class="isc-cmpv" data-fmt="pct" data-draw="num" data-source="cmp_schools" data-field="coverage" data-where="school=ADH Schools">—</p><p class="isc-ks">Submission rate</p></div>
+<div><p class="isc-cmpv" data-fmt="pct" data-draw="num" data-source="cmp_schools" data-field="zero_rate" data-where="school=ADH Schools">—</p><p class="isc-ks">Zero-submission rate</p></div>
+</div>
+</div>
 </div>
 <div class="isc-card isc-mt" id="cmp-table-card">
 <h4 class="isc-h3">KPI comparison</h4>
 <div class="isc-tablewrap">
 <table class="isc-table isc-table-compact" data-source="cmp_schools">
-<thead><tr><th>KPI</th><th class="isc-r">Royalty</th><th class="isc-r">Alpha</th><th class="isc-r">Cardiff</th><th class="isc-r">EL Quds</th><th class="isc-r">Mansoura</th><th class="isc-r">Blue Sky</th><th class="isc-r">Victoria</th><th class="isc-r">The Globe</th></tr></thead>
+<thead><tr><th>KPI</th><th class="isc-r">Royalty</th><th class="isc-r">Alpha</th><th class="isc-r">Cardiff</th><th class="isc-r">EL Quds</th><th class="isc-r">Mansoura</th><th class="isc-r">Blue Sky</th><th class="isc-r">Victoria</th><th class="isc-r">The Globe</th><th class="isc-r">ADH</th></tr></thead>
 <tbody data-draw="cmpRows"></tbody>
 </table>
 </div>
@@ -2347,7 +2633,7 @@ Between <b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field
 <div class="isc-card isc-mt" id="cmp-rates-card">
 <h4 class="isc-h3">Submission, zero-submission and multiple-submission rates</h4>
 <p class="isc-note isc-note-top">Each panel is sorted best first. Bar colour identifies the school.</p>
-<div class="isc-legend"><span><i class="isc-sw isc-sw-blue"></i>Royalty School</span><span><i class="isc-sw isc-sw-orange"></i>Alpha School</span><span><i class="isc-sw isc-sw-gold"></i>Cardiff School</span><span><i class="isc-sw isc-sw-navy"></i>EL Quds School</span><span><i class="isc-sw isc-sw-teal"></i>Mansoura College</span><span><i class="isc-sw isc-sw-violet"></i>Blue Sky School</span><span><i class="isc-sw isc-sw-rose"></i>Victoria School</span><span><i class="isc-sw isc-sw-green"></i>The Globe School</span></div>
+<div class="isc-legend"><span><i class="isc-sw isc-sw-blue"></i>Royalty School</span><span><i class="isc-sw isc-sw-orange"></i>Alpha School</span><span><i class="isc-sw isc-sw-gold"></i>Cardiff School</span><span><i class="isc-sw isc-sw-navy"></i>EL Quds School</span><span><i class="isc-sw isc-sw-teal"></i>Mansoura College</span><span><i class="isc-sw isc-sw-violet"></i>Blue Sky School</span><span><i class="isc-sw isc-sw-rose"></i>Victoria School</span><span><i class="isc-sw isc-sw-green"></i>The Globe School</span><span><i class="isc-sw isc-sw-brown"></i>ADH Schools</span></div>
 <div class="isc-chart" id="cmp-rates" data-draw="cmpRates" data-source="cmp_schools"></div>
 </div>
 <div class="isc-grid2 isc-mt">
@@ -2365,16 +2651,16 @@ Between <b data-draw="num" data-fmt="date" data-source="cmp_insights" data-field
 <ol class="isc-insights isc-mt" id="cmp-insights">
 <li id="cmp-insight-rate"><p class="isc-it">Highest submission rate</p>
 <p><b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="rate_leader" data-row="0">—</b> reaches <b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="rate_leader_val" data-row="0">—</b> of its students, against <b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="rate_last_val" data-row="0">—</b> at
-<b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="rate_last" data-row="0">—</b>, the lowest of the eight.</p></li>
+<b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="rate_last" data-row="0">—</b>, the lowest of the nine.</p></li>
 <li id="cmp-insight-zero" class="isc-li-alert"><p class="isc-it">Zero-submission load</p>
 <p><b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="zero_best" data-row="0">—</b> has the lowest zero-submission rate (<b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="zero_best_val" data-row="0">—</b>). In total
-<b data-draw="num" data-source="cmp_insights" data-field="zero_total_all" data-row="0">—</b> students across the eight schools have no project: Royalty <b data-draw="num" data-source="cmp_insights" data-field="zero_total_r" data-row="0">—</b>, Alpha <b data-draw="num" data-source="cmp_insights" data-field="zero_total_a" data-row="0">—</b>, Cardiff <b data-draw="num" data-source="cmp_insights" data-field="zero_total_c" data-row="0">—</b>, EL Quds <b data-draw="num" data-source="cmp_insights" data-field="zero_total_q" data-row="0">—</b>, Mansoura <b data-draw="num" data-source="cmp_insights" data-field="zero_total_m" data-row="0">—</b>, Blue Sky <b data-draw="num" data-source="cmp_insights" data-field="zero_total_b" data-row="0">—</b>, Victoria <b data-draw="num" data-source="cmp_insights" data-field="zero_total_v" data-row="0">—</b> and The Globe <b data-draw="num" data-source="cmp_insights" data-field="zero_total_g" data-row="0">—</b>. Each school's own tab lists them for export.</p></li>
+<b data-draw="num" data-source="cmp_insights" data-field="zero_total_all" data-row="0">—</b> students across the nine schools have no project: Royalty <b data-draw="num" data-source="cmp_insights" data-field="zero_total_r" data-row="0">—</b>, Alpha <b data-draw="num" data-source="cmp_insights" data-field="zero_total_a" data-row="0">—</b>, Cardiff <b data-draw="num" data-source="cmp_insights" data-field="zero_total_c" data-row="0">—</b>, EL Quds <b data-draw="num" data-source="cmp_insights" data-field="zero_total_q" data-row="0">—</b>, Mansoura <b data-draw="num" data-source="cmp_insights" data-field="zero_total_m" data-row="0">—</b>, Blue Sky <b data-draw="num" data-source="cmp_insights" data-field="zero_total_b" data-row="0">—</b>, Victoria <b data-draw="num" data-source="cmp_insights" data-field="zero_total_v" data-row="0">—</b>, The Globe <b data-draw="num" data-source="cmp_insights" data-field="zero_total_g" data-row="0">—</b> and ADH <b data-draw="num" data-source="cmp_insights" data-field="zero_total_h" data-row="0">—</b>. Each school's own tab lists them for export.</p></li>
 <li id="cmp-insight-intervene" class="isc-li-alert"><p class="isc-it">Where intervention is needed most</p>
 <p><b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="intervene_1" data-row="0">—</b> (<b data-draw="num" data-source="cmp_insights" data-field="intervene_1_n" data-row="0">—</b> students, <b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="intervene_1_rate" data-row="0">—</b> of its roster) and
 <b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="intervene_2" data-row="0">—</b> (<b data-draw="num" data-source="cmp_insights" data-field="intervene_2_n" data-row="0">—</b> students, <b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="intervene_2_rate" data-row="0">—</b>) together hold
 <b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="intervene_share" data-row="0">—</b> of all students without a project, so follow-up effort should go there first.</p></li>
 <li id="cmp-insight-volume"><p class="isc-it">Volume follows size</p>
-<p><b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="volume_leader" data-row="0">—</b> submitted the most projects (<b data-draw="num" data-source="cmp_insights" data-field="volume_val" data-row="0">—</b>, <b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="volume_share" data-row="0">—</b> of all eight schools' projects).
+<p><b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="volume_leader" data-row="0">—</b> submitted the most projects (<b data-draw="num" data-source="cmp_insights" data-field="volume_val" data-row="0">—</b>, <b data-draw="num" data-fmt="pct" data-source="cmp_insights" data-field="volume_share" data-row="0">—</b> of all nine schools' projects).
 School sizes range from <b data-draw="num" data-source="cmp_insights" data-field="smallest_val" data-row="0">—</b> students at <b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="smallest_school" data-row="0">—</b> to <b data-draw="num" data-source="cmp_insights" data-field="largest_val" data-row="0">—</b> at
 <b data-draw="num" data-fmt="text" data-source="cmp_insights" data-field="largest_school" data-row="0">—</b>, so compare rates rather than totals.</p></li>
 <li id="cmp-insight-depth"><p class="isc-it">Depth of engagement</p>
@@ -2392,7 +2678,7 @@ School sizes range from <b data-draw="num" data-source="cmp_insights" data-field
 <dt>School separation</dt><dd>Each school tab uses only its own student list and submissions file, with its own date filter. Exports contain only the school whose tab they are on.</dd>
 <dt>Total registered students</dt><dd>Unique Student IDs on the school's official roster. Royalty School: sheets "G1 - G6 Offline" and "G7 &amp; G8 Offline Old" (G7/G8 also carry a newer RLS-S-620xxx ID, kept as an alternate ID). Alpha School: sheet "Sheet5". Cardiff School: sheet "Main" (grades normalised from "G 5" / "G5" to "Grade 5"). EL Quds School: sheet "Final Update" (25 re-issued students keep their old ID as an alternate ID for matching). Mansoura College: sheet "Main" (grades normalised from "Prim 4" to "Grade 4"; one Student ID listed for two students was corrected to the second student's platform ID, matched by name and email). Blue Sky School: the nine per-grade sheets "Grade 1" to "Grade 9" (the combined "Juniors" sheet repeats 25 Grade 2 IDs and was not used). Victoria School: sheet "Students Data" (current grades; the class column shows the iSchool platform group). The Globe School: the student table in the PDF list (class taken from the label printed for each platform group).</dd>
 <dt>Matching</dt><dd>Submissions are matched on Student ID. Where a submission has no Student ID, it is matched only on an exact roster name that belongs to a single student, and flagged for review; ambiguous names are never merged. Submissions whose Student ID is not on the roster are excluded and listed for follow-up, even when a roster name looks similar.</dd>
-<dt>School comparison dates</dt><dd>The comparison tab has its own date filter that applies to all eight schools at once. "Common period" sets it to the dates when all eight schools were collecting submissions, so rates are compared over the same window.</dd>
+<dt>School comparison dates</dt><dd>The comparison tab has its own date filter that applies to all nine schools at once. "Common period" sets it to the dates when all nine schools were collecting submissions, so rates are compared over the same window.</dd>
 <dt>Total submitted projects</dt><dd>Submission records matched to a roster student, inside the selected dates, after removing exact duplicates (same Student ID uploaded at the same second).</dd>
 <dt>Students who submitted</dt><dd>Unique Student IDs with at least one valid project in the selected dates.</dd>
 <dt>Students with 0 submitted projects</dt><dd>Registered students − students who submitted. Split into "never submitted" (no project on any date) and "only outside selected dates".</dd>
@@ -2401,10 +2687,11 @@ School sizes range from <b data-draw="num" data-source="cmp_insights" data-field
 <dt>Submission status</dt><dd>No Submission (0 projects), One Submission (1), Multiple Submissions (2 or more), within the selected dates.</dd>
 <dt>Grade</dt><dd>Always the roster grade. The platform's own grade group is kept only for the data validation checks. Mansoura College projects filed under the platform's "Review" module are counted under the student's roster grade.</dd>
 <dt>Submission date</dt><dd>The calendar date of "Uploaded At" in Cairo time. Weeks start on Sunday.</dd>
+<dt>ADH Schools roster</dt><dd>The platform student export (students_1797170629.csv). "Offline group" shows each student's offline group code, and every student is marked Active, so a 0 at ADH is an actual zero submission, not missing data.</dd>
 <dt>Missing vs. zero</dt><dd>A student with no matched submission is a confirmed 0. Submissions with a cover image but no file attachment are counted as submitted and listed under data validation as missing attachments.</dd>
 </dl>
 </details>
-<p class="isc-foot">Sources: Royalty School — projects_1797170055.csv (projects to 13 Dec 2026) and _All_Student_data_-_Royalty_School.xlsx. Alpha School — Alpha_Projects.xlsx and Students_Data_-_Alpha_School.xlsx. Cardiff School — Cardiff_Projects.xlsx and Cardiff_-_Students_Data_1.xlsx. EL Quds School — projects_1796739592.csv and Quds_Students.xlsx. Mansoura College — Mansoura_Projects_1.xlsx and Mansoura_College_student_data.xlsx. Blue Sky School — projects_1796744060_1.csv and Students_Data_Blue_Sky_2026___2027.xlsx. Victoria School — projects_1796744722.csv and Victoria_College__2026_-_2027_.xlsx. The Globe School — projects_1796745376.csv and The_globe_school_-_students_data_-_2026_-_2027.pdf. Passwords, emails, phone numbers and login links in the student files were not loaded into this dashboard.</p>
+<p class="isc-foot">Sources: Royalty School — projects_1797170055.csv (projects to 13 Dec 2026) and _All_Student_data_-_Royalty_School.xlsx. Alpha School — Alpha_Projects.xlsx and Students_Data_-_Alpha_School.xlsx. Cardiff School — Cardiff_Projects.xlsx and Cardiff_-_Students_Data_1.xlsx. EL Quds School — projects_1796739592.csv and Quds_Students.xlsx. Mansoura College — Mansoura_Projects_1.xlsx and Mansoura_College_student_data.xlsx. Blue Sky School — projects_1796744060_1.csv and Students_Data_Blue_Sky_2026___2027.xlsx. Victoria School — projects_1796744722.csv and Victoria_College__2026_-_2027_.xlsx. The Globe School — projects_1796745376.csv and The_globe_school_-_students_data_-_2026_-_2027.pdf. ADH Schools — projects_1797170569_1.csv (projects to 12 Dec 2026) and students_1797170629.csv. Passwords, emails, phone numbers and login links in the student files were not loaded into this dashboard.</p>
 </div>
 </div>
 <script src="js/vendor/d3.min.js"></script>
